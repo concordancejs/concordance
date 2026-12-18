@@ -17,6 +17,13 @@ test('long identifiers retain precise edits', t => {
   t.deepEqual(diffWords(prefix + 'b', prefix + 'c'), [[0, prefix], [-1, 'b'], [1, 'c']])
 })
 
+test('unrelated long identifiers are replaced without splitting adjacent short words', t => {
+  const actual = 'a'.repeat(2000)
+  const expected = 'b'.repeat(2000)
+  t.deepEqual(diffWords(actual, expected), [[-1, actual], [1, expected]])
+  t.deepEqual(diffWords('cat.' + actual, 'car.' + actual), [[-1, 'cat'], [1, 'car'], [0, '.' + actual]])
+})
+
 test('punctuation separates words without whitespace', t => {
   t.deepEqual(diffWords('foo.cat', 'foo.car'), [[0, 'foo.'], [-1, 'cat'], [1, 'car']])
 })
