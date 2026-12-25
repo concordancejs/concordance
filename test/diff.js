@@ -73,6 +73,14 @@ test('diffs single line strings', t => {
   t.snapshot(actual2)
 })
 
+test('diffs changed words as whole words', t => {
+  const actual = diff('the cat sleeps', 'the car sleeps')
+  t.true(actual.includes('%string.diff.equal.open%the %string.diff.equal.close%'))
+  t.true(actual.includes('%string.diff.delete.open%cat%string.diff.delete.close%'))
+  t.true(actual.includes('%string.diff.insert.open%car%string.diff.insert.close%'))
+  t.true(actual.includes('%string.diff.equal.open% sleeps%string.diff.equal.close%'))
+})
+
 test('diffs multiline strings', t => {
   const actual1 = diff('foo\nbar', 'baz\nbar')
   t.snapshot(actual1)

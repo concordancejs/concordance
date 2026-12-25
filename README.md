@@ -53,6 +53,11 @@ Concordance tries to minimize diff lines. This is difficult with object values,
 which may have similar properties but a different constructor. Multi-line
 strings are compared line-by-line.
 
+Strings on the same line are diffed word by word, so a change is highlighted
+across the whole word instead of individual characters. Words longer than 30
+characters are diffed character by character, so long identifiers still show
+the exact characters that changed.
+
 ### Serialization details
 
 Concordance can serialize any value for later use. Deserialized values can be
